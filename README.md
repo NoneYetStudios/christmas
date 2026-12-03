@@ -1,54 +1,167 @@
-# The Great Christmas Mini Arcade
+# 🎄 The Great Christmas Mini Arcade
 
-Seasonal STF Arcade release for **christmas.stabthefinger.com**.
+A festive STF Arcade seasonal event where players help prepare Santa's Workshop for Christmas through three unique holiday mini-games, shared workshop progression, and SQLite-powered leaderboards.
 
-Players begin inside **Santa’s Workshop** (an interactive hub world that grows more festive locally as they earn Cheer) and can launch any of three holiday arcade games directly from the workshop stations or station cards:
+Live Site: https://christmas.stabthefinger.com
 
-1. **Decorating Station** → *The Great Ornament Drop* (`ornament-drop.html`)
-2. **Delivery Station** → *The Great Sleigh Ride* (`sleigh-ride.html`)
-3. **Electrical Station** → *The Great Christmas Tangle* (`christmas-tangle.html`)
+---
 
-## Deploying to JetHost (or Any Standard PHP Hosting)
+## 🎁 Welcome to Santa's Workshop
 
-No Node.js, npm, Composer, build step, or external database service is required.
+Players begin as an elf in Santa's Workshop and earn **Christmas Cheer** by completing challenges across three distinct arcade experiences.
 
-### 1. Hosting Requirements
-- **PHP 7.4+** (PHP 8.x recommended) with **`pdo_sqlite`** enabled (enabled by default on standard cPanel / JetHost PHP; verify in **Select PHP Version** if needed).
-- **Apache / LiteSpeed** with `.htaccess` support (protects `data/`, `api/db.php`, and `.sqlite*` files).
-- **Writable `data/` folder** (standard `0755` permissions allow PHP to create `data/christmas_arcade.sqlite` automatically on the first leaderboard request).
+As Cheer is earned, the workshop becomes increasingly festive with unlockable decorations, upgrades, and visual enhancements stored locally in the browser.
 
-### 2. Files to Upload
-Upload the entire contents of this directory to the document root for `christmas.stabthefinger.com` (for example via cPanel File Manager, SFTP, or Git):
+Choose your station:
 
-- `index.html`, `ornament-drop.html`, `sleigh-ride.html`, `christmas-tangle.html`
-- `.htaccess` (make sure hidden dotfiles are shown/uploaded!)
-- `api/` (`db.php`, `leaderboard.php`, `submit_score.php`, `stats.php`, `.htaccess`)
-- `assets/` (`favicon.svg`)
-- `css/` (`theme.css`, `components.css`, `workshop.css`, `games.css`)
-- `data/` (`.htaccess`, `.gitkeep` — **do not** upload local test `.sqlite*` files if you want a fresh production leaderboard)
-- `js/` (`workshop.js`, `shared/*`, `games/*`)
+### 🎄 Decorating Station
+**The Great Ornament Drop**
 
-### 3. Post-Upload Smoke Check
-1. Visit `https://christmas.stabthefinger.com/` — enter an Elf Name and confirm the Workshop Hub loads cleanly.
-2. Open `https://christmas.stabthefinger.com/api/leaderboard.php?summary=1` — should return `{"ok":true,...}` JSON and automatically initialize `data/christmas_arcade.sqlite`.
-3. Verify `https://christmas.stabthefinger.com/data/christmas_arcade.sqlite` returns `403 Forbidden` (confirming `.htaccess` protection is active).
+Hang ornaments, candy canes, and festive stars on a swaying Christmas tree without tipping it over.
 
-## Running Locally
+- Physics arcade gameplay
+- Combo scoring
+- Tree stability management
+- Mobile and desktop support
 
-From the project folder, start PHP’s built-in web server with SQLite enabled:
+---
 
-```pwsh
-cd c:\dev\sites\stabthefinger\christmas
-php -d extension=pdo_sqlite -d extension=sqlite3 -S 127.0.0.1:8080
+### 🛷 Delivery Station
+**The Great Sleigh Ride**
+
+Pilot Santa's sleigh across snowy rooftops.
+
+Deliver Presents to Nice homes and Coal to Naughty homes while maintaining streaks and perfect chimney accuracy.
+
+- Fast-paced arcade action
+- Combo multipliers
+- Increasing weather difficulty
+- Mobile and desktop support
+
+---
+
+### 💡 Electrical Station
+**The Great Christmas Tangle**
+
+Untangle crossed strands of holiday lights and illuminate Santa's Workshop.
+
+- Puzzle gameplay
+- Progressive difficulty
+- Speed and efficiency scoring
+- Mobile and desktop support
+
+---
+
+## ✨ Features
+
+- Interactive Santa's Workshop hub
+- Three complete holiday mini-games
+- SQLite-powered leaderboards
+- Shared Christmas Cheer progression system
+- Local workshop upgrades and unlocks
+- Elf identity system
+- Mobile-friendly gameplay
+- Keyboard, mouse, and touch support
+- Festive audio and visual effects
+- No accounts required
+
+---
+
+## 🚀 Deployment
+
+The Great Christmas Mini Arcade is designed for standard PHP hosting.
+
+Requirements:
+
+- PHP 7.4+ (PHP 8.x recommended)
+- PDO SQLite enabled
+- Apache or LiteSpeed
+- Writable data folder for SQLite database creation
+
+No build process required.
+
+No Node.js required.
+
+No npm required.
+
+No external database server required.
+
+Simply upload the project files to the document root of:
+
+```text
+christmas.stabthefinger.com
 ```
 
-Then open **http://127.0.0.1:8080/** in your browser.
+The leaderboard database will automatically initialize on first use.
 
-## Project Structure
-- `index.html` & `js/workshop.js` — Interactive Santa’s Workshop Hub (`STF Arcade` link in top-left)
-- `ornament-drop.html` & `js/games/ornament-drop.js` — Physics arcade tree-decorating game
-- `sleigh-ride.html` & `js/games/sleigh-ride.js` — Side-scrolling sleigh delivery action game
-- `christmas-tangle.html` & `js/games/christmas-tangle.js` — Planar light-strand untangling puzzle
-- `api/` — SQLite PDO leaderboard & statistics endpoints (`leaderboard.php`, `submit_score.php`, `stats.php`)
-- `css/` — Shared festive theme, components, workshop, and game layouts
-- `js/shared/` — Reusable framework modules (`config.js`, `storage.js`, `elf-name.js`, `audio.js`, `api.js`, `modal.js`, `leaderboard-ui.js`, `nav.js`, `fx.js`, `input.js`, `game-shell.js`)
+---
+
+## 💻 Local Development
+
+Start PHP's built-in server:
+
+```bash
+php -S 127.0.0.1:8080
+```
+
+Then browse to:
+
+```text
+http://127.0.0.1:8080
+```
+
+---
+
+## 🏆 Leaderboards
+
+Each game maintains its own leaderboard:
+
+- The Great Ornament Drop
+- The Great Sleigh Ride
+- The Great Christmas Tangle
+
+Scores are stored in SQLite and displayed throughout the workshop experience.
+
+---
+
+## 📁 Project Overview
+
+### Hub
+
+- Santa's Workshop
+- Interactive station navigation
+- Local progression and unlocks
+
+### Games
+
+- The Great Ornament Drop
+- The Great Sleigh Ride
+- The Great Christmas Tangle
+
+### Backend
+
+- PHP
+- SQLite
+- REST-style leaderboard APIs
+
+### Frontend
+
+- HTML
+- CSS
+- Vanilla JavaScript
+
+---
+
+## 🎮 STF Arcade
+
+The Great Christmas Mini Arcade is part of the STF Arcade collection.
+
+Visit STF Arcade to discover additional games, seasonal events, and arcade experiments.
+
+---
+
+## License
+
+MIT License © Anthony Moore / None Yet Studios
+
+Part of the STF Arcade collection.

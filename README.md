@@ -162,6 +162,6 @@ Visit STF Arcade to discover additional games, seasonal events, and arcade exper
 
 ## License
 
-MIT License © Anthony Moore / None Yet Studios
+MIT License © 2026 Anthony Moore / None Yet Studios
 
 Part of the STF Arcade collection.

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#08151b" />
+  <title>The Great Christmas Mini Arcade — STF Arcade</title>
+  <meta name="description" content="Step inside Santa’s Workshop! Play The Great Ornament Drop, The Great Sleigh Ride, and The Great Christmas Tangle on STF Arcade." />
+  <link rel="canonical" href="https://christmas.stabthefinger.com/" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/workshop.css" />
+</head>
+<body>
+  <canvas id="snowBg" class="snow-bg-canvas" aria-hidden="true"></canvas>
+  <header id="arcadeHeader"></header>
+
+  <main class="workshop-main">
+    <section class="workshop-hero" aria-labelledby="heroGreeting">
+      <div>
+        <div class="hero-eyebrow">STF ARCADE SEASONAL EDITION</div>
+        <h1 class="hero-title" id="heroGreeting">Welcome to Santa’s Workshop!</h1>
+        <p class="hero-sub" id="heroSubtitle">
+          Pick a workshop station below to earn Holiday Cheer, unlock decorations, and climb the North Pole leaderboards.
+        </p>
+      </div>
+
+      <div class="hero-tier-box" id="workshopTierBox">
+        <div class="hero-tier-top">
+          <span class="hero-tier-name" id="tierBadgeText">🪵 Tier 0 · Cozy Rookie Bench</span>
+          <span class="hero-cheer-pts" id="cheerPointsText">0 Cheer</span>
+        </div>
+        <div class="cheer-meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="cheerMeterBar">
+          <div class="cheer-meter-fill" id="cheerMeterFill"></div>
+        </div>
+        <p class="hero-tier-hint" id="tierNextHint">Next unlock: Twinkling Timber Hall at 1,500 Cheer</p>
+      </div>
+    </section>
+
+    <section class="workshop-stage-card" aria-label="Santa’s Workshop Interactive Scene">
+      <div class="workshop-canvas-wrap" id="workshopCanvasWrap">
+        <canvas id="workshopScene" width="1160" height="450" aria-label="Animated view of Santa’s Workshop with interactive Fireplace, Christmas Tree, and Electrical Workbench stations"></canvas>
+        <div class="workshop-hotspots" id="workshopHotspots">
+          <button
+            type="button"
+            class="ws-hotspot hs-fireplace"
+            data-station="sleigh_ride"
+            aria-label="Delivery Station: Play The Great Sleigh Ride"
+          >
+            <span class="ws-hover-card" aria-hidden="true">
+              <span class="ws-hover-kicker">Delivery Station</span>
+              <strong class="ws-hover-title">The Great Sleigh Ride</strong>
+              <span class="ws-hover-cta">▶ Play</span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            class="ws-hotspot hs-tree"
+            data-station="ornament_drop"
+            aria-label="Decorating Station: Play The Great Ornament Drop"
+          >
+            <span class="ws-hover-card" aria-hidden="true">
+              <span class="ws-hover-kicker">Decorating Station</span>
+              <strong class="ws-hover-title">The Great Ornament Drop</strong>
+              <span class="ws-hover-cta">▶ Play</span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            class="ws-hotspot hs-workbench"
+            data-station="christmas_tangle"
+            aria-label="Electrical Station: Play The Great Christmas Tangle"
+          >
+            <span class="ws-hover-card" aria-hidden="true">
+              <span class="ws-hover-kicker">Electrical Station</span>
+              <strong class="ws-hover-title">The Great Christmas Tangle</strong>
+              <span class="ws-hover-cta">▶ Play</span>
+            </span>
+          </button>
+        </div>
+      </div>
+      <div class="workshop-stage-bar">
+        <span>✨ Click or tap the Fireplace, Tree, or Electrical Bench to jump right into a station!</span>
+        <div class="workshop-unlock-pills" id="workshopPills"></div>
+      </div>
+    </section>
+
+    <section class="stations-grid" id="stationsGrid" aria-label="Workshop Game Stations"></section>
+
+    <section class="workshop-footer-grid">
+      <div class="workshop-panel">
+        <h2>🔔 Recent North Pole Activity</h2>
+        <div class="activity-feed" id="globalActivityFeed">
+          <div style="color:var(--dim);font-size:0.86rem;">Checking the workshop telegraph...</div>
+        </div>
+      </div>
+
+      <div class="workshop-panel">
+        <h2>🎁 Your Workshop Progression</h2>
+        <p style="margin:0 0 12px;font-size:0.88rem;color:var(--muted);" id="progressSummaryCopy">
+          Your workshop grows brighter on this device as you set new high scores and unlock festive achievements.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button id="openWorkshopModalBtn" class="btn-pine btn-sm" type="button">🛠️ View Upgrades &amp; Badges</button>
+          <button id="openOverallBoardBtn" class="btn-ghost btn-sm" type="button">🌟 North Pole Overall</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="workshop-brand-foot">
+      The Great Christmas Mini Arcade · christmas.stabthefinger.com · STF Arcade Seasonal Edition
+    </footer>
+  </main>
+
+  <script type="module" src="js/workshop.js"></script>
+</body>
+</html>

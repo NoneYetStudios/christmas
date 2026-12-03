@@ -1,0 +1,12 @@
+# Internal helpers are not web endpoints: only leaderboard.php, submit_score.php, and stats.php are public.
+<IfModule mod_authz_core.c>
+  <FilesMatch "^db\.php$">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+  <FilesMatch "^db\.php$">
+    Order allow,deny
+    Deny from all
+  </FilesMatch>
+</IfModule>

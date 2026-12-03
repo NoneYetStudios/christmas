@@ -1,0 +1,510 @@
+.workshop-main {
+  position: relative;
+  z-index: 5;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 16px max(14px, env(safe-area-inset-right)) 36px max(14px, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ---------- Hero Greeting & Progression Banner ---------- */
+.workshop-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  padding: 16px 20px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(35, 22, 16, 0.94) 0%, rgba(18, 45, 42, 0.94) 100%);
+  border: 2px solid rgba(247, 201, 72, 0.48);
+  box-shadow: var(--shadow-card);
+}
+
+.hero-eyebrow {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.hero-title {
+  margin: 2px 0 4px;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.8vw, 2rem);
+  font-weight: 900;
+  color: var(--snow);
+  line-height: 1.15;
+}
+
+.hero-sub {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.hero-tier-box {
+  flex: 1 1 280px;
+  max-width: 420px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: rgba(8, 21, 27, 0.65);
+  border: 1.5px solid rgba(247, 201, 72, 0.35);
+}
+
+.hero-tier-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.86rem;
+  font-weight: 800;
+  margin-bottom: 7px;
+}
+
+.hero-tier-name {
+  color: var(--gold-soft);
+}
+
+.hero-cheer-pts {
+  font-family: var(--font-mono);
+  color: #86efac;
+}
+
+.cheer-meter {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.cheer-meter-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--evergreen-bright), var(--gold));
+  transition: width 0.45s ease;
+}
+
+.hero-tier-hint {
+  margin: 6px 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* ---------- Interactive Workshop Panorama ---------- */
+.workshop-stage-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 2.5px solid rgba(247, 201, 72, 0.55);
+  background: #140f0c;
+  box-shadow: var(--shadow-card);
+}
+
+.workshop-canvas-wrap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+#workshopScene {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 6.2;
+  min-height: 205px;
+  max-height: 390px;
+  cursor: pointer;
+}
+
+.workshop-hotspots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ws-hotspot {
+  position: absolute;
+  pointer-events: auto;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 18px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.ws-hotspot.hs-fireplace { left: 3.5%; top: 4%; width: 21%; height: 77%; }
+.ws-hotspot.hs-tree { left: 37%; top: 4%; width: 26%; height: 83%; }
+.ws-hotspot.hs-workbench { left: 74%; top: 21%; width: 23.5%; height: 59%; }
+
+.ws-hotspot:focus-visible {
+  outline: none;
+  border-color: var(--gold);
+  background: rgba(247, 201, 72, 0.12);
+  box-shadow: 0 0 0 3px rgba(8, 21, 27, 0.85), 0 0 24px rgba(247, 201, 72, 0.55);
+}
+
+.ws-hotspot.is-tapped {
+  background: rgba(247, 201, 72, 0.22);
+  box-shadow: 0 0 28px rgba(247, 201, 72, 0.65);
+  transform: scale(0.98);
+}
+
+/* Tasteful desktop hover overlay (appears ONLY on hover/focus-visible on hover-capable devices) */
+.ws-hover-card {
+  position: absolute;
+  left: 50%;
+  top: clamp(42px, 15%, 64px);
+  transform: translateX(-50%) translateY(-4px);
+  min-width: 190px;
+  padding: 9px 13px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(48, 28, 19, 0.96) 0%, rgba(27, 15, 10, 0.98) 100%);
+  border: 2px solid var(--gold);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+  z-index: 15;
+}
+
+.ws-hotspot.hs-fireplace .ws-hover-card {
+  left: 10%;
+  transform: translateY(6px);
+}
+
+.ws-hotspot.hs-workbench .ws-hover-card {
+  left: auto;
+  right: 8%;
+  transform: translateY(6px);
+}
+
+.ws-hover-kicker {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.ws-hover-title {
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 900;
+  color: var(--snow);
+  white-space: nowrap;
+}
+
+.ws-hover-cta {
+  margin-top: 3px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #fffdf7;
+  background: linear-gradient(180deg, #e63946 0%, #b31b28 100%);
+  border: 1px solid rgba(247, 201, 72, 0.7);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ws-hotspot:hover .ws-hover-card,
+  .ws-hotspot:focus-visible .ws-hover-card {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  .ws-hotspot.hs-fireplace:hover .ws-hover-card,
+  .ws-hotspot.hs-fireplace:focus-visible .ws-hover-card,
+  .ws-hotspot.hs-workbench:hover .ws-hover-card,
+  .ws-hotspot.hs-workbench:focus-visible .ws-hover-card {
+    transform: translateY(0);
+  }
+}
+
+/* Card synchronization when hovering/focusing a workshop station */
+.station-card.is-station-active {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+  filter: brightness(1.08);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.58), 0 0 28px rgba(247, 201, 72, 0.34);
+}
+
+.workshop-stage-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 10px 16px;
+  background: linear-gradient(180deg, #2d1b14 0%, #1c100b 100%);
+  border-top: 1px solid rgba(247, 201, 72, 0.3);
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.workshop-unlock-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ws-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: rgba(30, 124, 77, 0.35);
+  border: 1px solid rgba(110, 231, 183, 0.4);
+  color: #bbf7d0;
+}
+
+.ws-pill.locked {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: var(--dim);
+}
+
+/* ---------- Station Cards Grid ---------- */
+.stations-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 1020px) {
+  .stations-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .stations-grid {
+    grid-template-columns: 1fr;
+  }
+  #workshopScene {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+.station-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, rgba(22, 48, 52, 0.96) 0%, rgba(12, 27, 31, 0.98) 100%);
+  border: 2px solid rgba(247, 201, 72, 0.36);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.station-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 22px rgba(247, 201, 72, 0.14);
+}
+
+.station-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.station-kicker {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.station-title {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  font-weight: 900;
+  color: var(--snow);
+  line-height: 1.18;
+}
+
+.station-emblem {
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  font-size: 1.65rem;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1.5px solid rgba(247, 201, 72, 0.38);
+}
+
+.station-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.station-tag {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ice);
+}
+
+.station-tier-stars {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  background: rgba(247, 201, 72, 0.14);
+  color: var(--gold-soft);
+}
+
+.station-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+  flex: 0 0 auto;
+}
+
+.station-personal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: rgba(8, 20, 24, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  font-size: 0.83rem;
+}
+
+.station-personal strong {
+  font-family: var(--font-mono);
+  color: #86efac;
+}
+
+.mini-board {
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: rgba(6, 15, 19, 0.65);
+  border: 1px solid rgba(247, 201, 72, 0.18);
+  flex: 1 1 auto;
+}
+
+.mini-board-title {
+  font-size: 0.71rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 6px;
+}
+
+.mini-board-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 0;
+  font-size: 0.82rem;
+}
+
+.mini-board-row.is-self {
+  color: #86efac;
+  font-weight: 700;
+}
+
+.mini-board-score {
+  font-family: var(--font-mono);
+  font-weight: 800;
+  color: var(--gold);
+}
+
+.station-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.station-actions .btn-festive {
+  flex: 1 1 auto;
+}
+
+/* ---------- Bottom North Pole Activity & Records ---------- */
+.workshop-footer-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 16px;
+}
+
+@media (max-width: 820px) {
+  .workshop-footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.workshop-panel {
+  padding: 16px 18px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-card);
+  border: 1.5px solid rgba(247, 201, 72, 0.28);
+  box-shadow: var(--shadow-card);
+}
+
+.workshop-panel h2 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--gold-soft);
+}
+
+.activity-feed {
+  display: grid;
+  gap: 7px;
+}
+
+.activity-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 0.84rem;
+}
+
+.activity-game-pill {
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: rgba(125, 211, 252, 0.14);
+  color: var(--ice);
+  white-space: nowrap;
+}
+
+.workshop-brand-foot {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--dim);
+  padding-top: 4px;
+}

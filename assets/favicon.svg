@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="bauble" cx="38%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#ff6b6b"/>
+      <stop offset="55%" stop-color="#d92b3a"/>
+      <stop offset="100%" stop-color="#7f1d1d"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="55%" stop-color="#f7c948"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#0b1920"/>
+  <circle cx="32" cy="9" r="3.5" fill="none" stroke="url(#gold)" stroke-width="2.2"/>
+  <rect x="25" y="12" width="14" height="7" rx="2.5" fill="url(#gold)"/>
+  <circle cx="32" cy="38" r="20" fill="url(#bauble)" stroke="#f7c948" stroke-width="2"/>
+  <path d="M16 34 Q32 42 48 34" fill="none" stroke="#fde68a" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+  <path d="M14 42 Q32 50 50 42" fill="none" stroke="#1e7c4d" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+  <polygon points="32,24 34.6,30.2 41.3,30.8 36.2,35.2 37.8,41.7 32,38.2 26.2,41.7 27.8,35.2 22.7,30.8 29.4,30.2" fill="url(#gold)"/>
+  <circle cx="24" cy="27" r="3" fill="#ffffff" opacity="0.35"/>
+</svg>

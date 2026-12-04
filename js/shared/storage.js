@@ -4,6 +4,7 @@ import {
   STATION_THRESHOLDS,
   WORKSHOP_TIERS,
   computeCheerPointsFromProfile,
+  computeElfProgression,
 } from './config.js';
 
 const STORAGE_KEY = 'stf_christmas_arcade_v1';
@@ -30,18 +31,10 @@ function defaultProfile() {
       sfxEnabled: true,
       snowEnabled: true,
     },
-    games: {
-      ornament_drop: defaultGameEntry(),
-      sleigh_ride: defaultGameEntry(),
-      christmas_tangle: defaultGameEntry(),
-    },
+    games: Object.fromEntries(GAME_IDS.map((id) => [id, defaultGameEntry()])),
     achievements: [],
     workshopTier: 0,
-    stationTiers: {
-      ornament_drop: 0,
-      sleigh_ride: 0,
-      christmas_tangle: 0,
-    },
+    stationTiers: Object.fromEntries(GAME_IDS.map((id) => [id, 0])),
   };
 }
 
@@ -148,7 +141,8 @@ export function updateSettings(partial) {
 }
 
 export function getWorkshopProgress(profile = loadProfile()) {
-  const cheerPoints = computeCheerPointsFromProfile(profile);
+  const elfProg = computeElfProgression(profile);
+  const cheerPoints = elfProg.cheerPoints;
   const currentTierObj = WORKSHOP_TIERS.find((t) => t.tier === profile.workshopTier) || WORKSHOP_TIERS[0];
   const nextTierObj = WORKSHOP_TIERS.find((t) => t.tier === profile.workshopTier + 1) || null;
   let pct = 100;
@@ -161,6 +155,10 @@ export function getWorkshopProgress(profile = loadProfile()) {
     currentTier: currentTierObj,
     nextTier: nextTierObj,
     progressPct: pct,
+    elfLevel: elfProg.elfLevel,
+    elfRank: elfProg.currentRank,
+    nextElfRank: elfProg.nextRank,
+    specialization: elfProg.specialization,
   };
 }
 
@@ -182,7 +180,7 @@ export function recordGameResult(gameId, score, meta = {}) {
     entry.bestMeta = { ...meta };
   } else {
     // Track peak sub-metrics across runs for milestone achievements
-    for (const key of ['ornaments', 'max_combo', 'levels', 'deliveries']) {
+    for (const key of ['ornaments', 'max_combo', 'levels', 'deliveries', 'captured', 'rounds', 'named_captured', 'perfects', 'orders', 'lines', 'pieces', 'specials']) {
       if (typeof meta[key] === 'number' && meta[key] > (entry.bestMeta[key] || 0)) {
         entry.bestMeta[key] = meta[key];
       }

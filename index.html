@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#08151b" />
   <title>The Great Christmas Mini Arcade — STF Arcade</title>
-  <meta name="description" content="Step inside Santa’s Workshop! Play The Great Ornament Drop, The Great Sleigh Ride, and The Great Christmas Tangle on STF Arcade." />
+  <meta name="description" content="Step inside Santa’s Workshop! Play The Great Ornament Drop, The Great Sleigh Ride, The Great Christmas Tangle, The Great Reindeer Roundup, The Great Cookie Rush, and The Great Present Stack on STF Arcade." />
   <link rel="canonical" href="https://christmas.stabthefinger.com/" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="css/theme.css" />
@@ -24,6 +24,7 @@
         <p class="hero-sub" id="heroSubtitle">
           Pick a workshop station below to earn Holiday Cheer, unlock decorations, and climb the North Pole leaderboards.
         </p>
+        <div class="hero-elf-badges" id="elfRankBadges"></div>
       </div>
 
       <div class="hero-tier-box" id="workshopTierBox">
@@ -40,8 +41,47 @@
 
     <section class="workshop-stage-card" aria-label="Santa’s Workshop Interactive Scene">
       <div class="workshop-canvas-wrap" id="workshopCanvasWrap">
-        <canvas id="workshopScene" width="1160" height="450" aria-label="Animated view of Santa’s Workshop with interactive Fireplace, Christmas Tree, and Electrical Workbench stations"></canvas>
+        <canvas id="workshopScene" width="1200" height="620" aria-label="Animated two-level view of Santa’s Workshop with interactive Reindeer Stable, Bakery, Stacking, Delivery, Decorating, and Electrical stations"></canvas>
         <div class="workshop-hotspots" id="workshopHotspots">
+          <button
+            type="button"
+            class="ws-hotspot hs-stable"
+            data-station="reindeer_roundup"
+            aria-label="Reindeer Stable: Play The Great Reindeer Roundup"
+          >
+            <span class="ws-hover-card" aria-hidden="true">
+              <span class="ws-hover-kicker">Reindeer Stable</span>
+              <strong class="ws-hover-title">The Great Reindeer Roundup</strong>
+              <span class="ws-hover-cta">▶ Play</span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            class="ws-hotspot hs-bakery"
+            data-station="cookie_rush"
+            aria-label="Bakery Station: Play The Great Cookie Rush"
+          >
+            <span class="ws-hover-card" aria-hidden="true">
+              <span class="ws-hover-kicker">Bakery Station</span>
+              <strong class="ws-hover-title">The Great Cookie Rush</strong>
+              <span class="ws-hover-cta">▶ Play</span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            class="ws-hotspot hs-stacking"
+            data-station="present_stack"
+            aria-label="Stacking Station: Play The Great Present Stack"
+          >
+            <span class="ws-hover-card" aria-hidden="true">
+              <span class="ws-hover-kicker">Stacking Station</span>
+              <strong class="ws-hover-title">The Great Present Stack</strong>
+              <span class="ws-hover-cta">▶ Play</span>
+            </span>
+          </button>
+
           <button
             type="button"
             class="ws-hotspot hs-fireplace"
@@ -83,7 +123,7 @@
         </div>
       </div>
       <div class="workshop-stage-bar">
-        <span>✨ Click or tap the Fireplace, Tree, or Electrical Bench to jump right into a station!</span>
+        <span>✨ Click or tap any of the 6 workshop stations above to jump right in!</span>
         <div class="workshop-unlock-pills" id="workshopPills"></div>
       </div>
     </section>

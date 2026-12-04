@@ -103,6 +103,62 @@ if ($game === 'ornament_drop') {
         'moves' => $moves,
         'best_level' => $bestLevel,
     ];
+} elseif ($game === 'reindeer_roundup') {
+    $captured = cma_int_range($metaRaw['captured'] ?? 0, 0, 1000);
+    $rounds = cma_int_range($metaRaw['rounds'] ?? 0, 0, 100);
+    $maxCombo = cma_int_range($metaRaw['max_combo'] ?? 0, 0, 250);
+    $namedCaptured = cma_int_range($metaRaw['named_captured'] ?? 0, 0, 500);
+    if ($captured === null || $rounds === null || $maxCombo === null || $namedCaptured === null || $namedCaptured > $captured) {
+        cma_json(['ok' => false, 'error' => 'Invalid Reindeer Roundup run metadata.'], 422);
+    }
+    $cap = max(8000, $captured * 1800 + $rounds * 2800 + $namedCaptured * 1200 + 8000);
+    if ($score > $cap || $score > $durationSec * 4500 + 8000) {
+        cma_json(['ok' => false, 'error' => 'Submitted Reindeer Roundup score failed plausibility validation.'], 422);
+    }
+    $cleanMeta = [
+        'captured' => $captured,
+        'rounds' => $rounds,
+        'max_combo' => $maxCombo,
+        'named_captured' => $namedCaptured,
+    ];
+} elseif ($game === 'cookie_rush') {
+    $orders = cma_int_range($metaRaw['orders'] ?? 0, 0, 400);
+    $perfects = cma_int_range($metaRaw['perfects'] ?? 0, 0, 400);
+    $maxCombo = cma_int_range($metaRaw['max_combo'] ?? 0, 0, 400);
+    $level = cma_int_range($metaRaw['level'] ?? 1, 1, 100);
+    if ($orders === null || $perfects === null || $maxCombo === null || $level === null || $perfects > $orders) {
+        cma_json(['ok' => false, 'error' => 'Invalid Cookie Rush run metadata.'], 422);
+    }
+    $cap = max(6000, $orders * 3000 + $perfects * 1500 + 6000);
+    if ($score > $cap || $score > $durationSec * 4500 + 8000) {
+        cma_json(['ok' => false, 'error' => 'Submitted Cookie Rush score failed plausibility validation.'], 422);
+    }
+    $cleanMeta = [
+        'orders' => $orders,
+        'perfects' => $perfects,
+        'max_combo' => $maxCombo,
+        'level' => $level,
+    ];
+} elseif ($game === 'present_stack') {
+    $lines = cma_int_range($metaRaw['lines'] ?? 0, 0, 1000);
+    $pieces = cma_int_range($metaRaw['pieces'] ?? 0, 0, 3000);
+    $maxCombo = cma_int_range($metaRaw['max_combo'] ?? 0, 0, 200);
+    $level = cma_int_range($metaRaw['level'] ?? 1, 1, 100);
+    $specials = cma_int_range($metaRaw['specials'] ?? 0, 0, 200);
+    if ($lines === null || $pieces === null || $maxCombo === null || $level === null || $specials === null) {
+        cma_json(['ok' => false, 'error' => 'Invalid Present Stack run metadata.'], 422);
+    }
+    $cap = max(6000, $lines * 3500 + $pieces * 450 + $specials * 1500 + 6000);
+    if ($score > $cap || $score > $durationSec * 4500 + 8000) {
+        cma_json(['ok' => false, 'error' => 'Submitted Present Stack score failed plausibility validation.'], 422);
+    }
+    $cleanMeta = [
+        'lines' => $lines,
+        'pieces' => $pieces,
+        'max_combo' => $maxCombo,
+        'level' => $level,
+        'specials' => $specials,
+    ];
 }
 
 $metaJson = json_encode($cleanMeta, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
@@ -318,8 +374,13 @@ try {
         }
     }
 
-    // Recompute combined best score across all games for this player
-    $combSt = $pdo->prepare('SELECT COALESCE(SUM(best_score), 0) FROM player_game_stats WHERE player_id = :pid');
+    // Recompute combined best score across all active games for this player
+    $combSt = $pdo->prepare(
+        'SELECT COALESCE(SUM(pgs.best_score), 0)
+         FROM player_game_stats pgs
+         JOIN games g ON g.game_id = pgs.game_id
+         WHERE pgs.player_id = :pid AND g.active = 1'
+    );
     $combSt->execute([':pid' => $playerId]);
     $combinedBest = (int) $combSt->fetchColumn();
     $pdo->prepare('UPDATE players SET best_combined_score = :cb WHERE id = :pid')

@@ -1,6 +1,6 @@
 # 🎄 The Great Christmas Mini Arcade
 
-A festive STF Arcade seasonal event where players help prepare Santa's Workshop for Christmas through three unique holiday mini-games, shared workshop progression, and SQLite-powered leaderboards.
+A festive STF Arcade seasonal event where players help prepare Santa's Workshop for Christmas through six unique holiday mini-games, shared workshop progression, and SQLite-powered leaderboards.
 
 Live Site: https://christmas.stabthefinger.com
 
@@ -8,9 +8,9 @@ Live Site: https://christmas.stabthefinger.com
 
 ## 🎁 Welcome to Santa's Workshop
 
-Players begin as an elf in Santa's Workshop and earn **Christmas Cheer** by completing challenges across three distinct arcade experiences.
+Players begin as an elf in Santa's Workshop and earn **Christmas Cheer** by completing challenges across six distinct arcade experiences.
 
-As Cheer is earned, the workshop becomes increasingly festive with unlockable decorations, upgrades, and visual enhancements stored locally in the browser.
+As Cheer is earned, the workshop becomes increasingly festive with unlockable decorations, station upgrades, and visual enhancements stored locally in the browser.
 
 Choose your station:
 
@@ -52,13 +52,51 @@ Untangle crossed strands of holiday lights and illuminate Santa's Workshop.
 
 ---
 
+### 🦌 Reindeer Stable
+**The Great Reindeer Roundup**
+
+Buddy left the paddock gate open! Sprint around Santa's snowy yard to herd runaway reindeer—including Rudolph, Dasher, Prancer, Comet, and Blitzen—back into the paddock.
+
+- Arcade herding & crowd management
+- Emergent panic stampedes & named reindeer behaviors
+- Lasso, Whistle Dash, Candy Cane Fences & Reindeer Treats
+- Mobile and desktop support
+
+---
+
+### 🍪 Bakery Station
+**The Great Cookie Rush**
+
+Match incoming elf cookie orders by picking the exact cookie cutout, frosting, sprinkles, and holiday topper under time pressure.
+
+- Pattern matching & memory rush
+- Simultaneous multi-order juggling
+- Streak & memory bonuses
+- Mobile and desktop support
+
+---
+
+### 🎁 Stacking Station
+**The Great Present Stack**
+
+Position and rotate falling Christmas presents, toy trains, candy canes, stockings, and unique festive shapes to clear rows, match gift colors, and link ribbon chains.
+
+- Falling block puzzle with Gift Matching & Ribbon Chain scoring
+- Optional Workshop Orders & unique 5-cell Christmas shapes
+- Special Christmas Star, Golden Present, and Santa Crate pieces
+- Combo multipliers & Hold Crate
+- Mobile and desktop support
+
+---
+
 ## ✨ Features
 
-- Interactive Santa's Workshop hub
-- Three complete holiday mini-games
+- Interactive two-level Santa's Workshop hub
+- Six complete holiday mini-games
 - SQLite-powered leaderboards
-- Shared Christmas Cheer progression system
-- Local workshop upgrades and unlocks
+- Shared Christmas Cheer progression (10 Workshop Tiers)
+- Elf Levels, Elfdom Ranks (10 promotions), and station Specializations
+- Local workshop & station upgrades and unlocks
 - Elf identity system
 - Mobile-friendly gameplay
 - Keyboard, mouse, and touch support
@@ -92,7 +130,7 @@ Simply upload the project files to the document root of:
 christmas.stabthefinger.com
 ```
 
-The leaderboard database will automatically initialize on first use.
+The leaderboard database will automatically initialize or migrate safely on first use without losing existing scores.
 
 ---
 
@@ -119,6 +157,9 @@ Each game maintains its own leaderboard:
 - The Great Ornament Drop
 - The Great Sleigh Ride
 - The Great Christmas Tangle
+- The Great Reindeer Roundup
+- The Great Cookie Rush
+- The Great Present Stack
 
 Scores are stored in SQLite and displayed throughout the workshop experience.
 
@@ -137,6 +178,9 @@ Scores are stored in SQLite and displayed throughout the workshop experience.
 - The Great Ornament Drop
 - The Great Sleigh Ride
 - The Great Christmas Tangle
+- The Great Reindeer Roundup
+- The Great Cookie Rush
+- The Great Present Stack
 
 ### Backend
 

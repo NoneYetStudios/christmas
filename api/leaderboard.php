@@ -1,7 +1,7 @@
 <?php
 /**
  * GET api/leaderboard.php
- * - ?game=ornament_drop|sleigh_ride|christmas_tangle[&elf_name=...][&limit=10][&recent_limit=10]
+ * - ?game=ornament_drop|sleigh_ride|christmas_tangle|reindeer_roundup|cookie_rush|present_stack[&elf_name=...][&limit=10][&recent_limit=10]
  * - ?summary=1[&elf_name=...]
  */
 require __DIR__ . '/db.php';
@@ -37,10 +37,12 @@ try {
         }
 
         $recentSt = $pdo->query(
-            'SELECT elf_name, game_id, score, duration_sec, created_at
-             FROM scores
-             ORDER BY created_at DESC, id DESC
-             LIMIT 8'
+            'SELECT s.elf_name, s.game_id, s.score, s.duration_sec, s.created_at
+             FROM scores s
+             JOIN games g ON g.game_id = s.game_id
+             WHERE g.active = 1
+             ORDER BY s.created_at DESC, s.id DESC
+             LIMIT 10'
         );
         $globalRecent = [];
         foreach ($recentSt->fetchAll() as $r) {

@@ -32,6 +32,24 @@ const CMA_GAMES = [
         'genre' => 'Puzzle',
         'max_plausible_score' => 250000,
     ],
+    'reindeer_roundup' => [
+        'display_name' => 'The Great Reindeer Roundup',
+        'station_name' => 'Reindeer Stable',
+        'genre' => 'Arcade Herding',
+        'max_plausible_score' => 250000,
+    ],
+    'cookie_rush' => [
+        'display_name' => 'The Great Cookie Rush',
+        'station_name' => 'Bakery Station',
+        'genre' => 'Pattern Rush',
+        'max_plausible_score' => 250000,
+    ],
+    'present_stack' => [
+        'display_name' => 'The Great Present Stack',
+        'station_name' => 'Stacking Station',
+        'genre' => 'Falling Block Puzzle',
+        'max_plausible_score' => 250000,
+    ],
 ];
 
 function cma_json(array $data, int $status = 200): void
@@ -202,8 +220,16 @@ function cma_init_schema(PDO $pdo): void
         $seedStats->execute([':id' => $gid, ':ts' => $now]);
     }
 
-    $pdo->prepare('INSERT OR IGNORE INTO arcade_meta (meta_key, meta_value, updated_at) VALUES (:k, :v, :ts)')
-        ->execute([':k' => 'schema_version', ':v' => '1', ':ts' => $now]);
+    $verSt = $pdo->prepare('SELECT meta_value FROM arcade_meta WHERE meta_key = :k LIMIT 1');
+    $verSt->execute([':k' => 'schema_version']);
+    $currentVer = (int) ($verSt->fetchColumn() ?: 0);
+    if ($currentVer < 3) {
+        // Retire gift_wrap softly without deleting any historical scores
+        $pdo->prepare('UPDATE games SET active = 0 WHERE game_id = :gid')
+            ->execute([':gid' => 'gift_wrap']);
+        $pdo->prepare('INSERT OR REPLACE INTO arcade_meta (meta_key, meta_value, updated_at) VALUES (:k, :v, :ts)')
+            ->execute([':k' => 'schema_version', ':v' => '3', ':ts' => $now]);
+    }
 }
 
 function cma_int_range($val, int $min, int $max): ?int

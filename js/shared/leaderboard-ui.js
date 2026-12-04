@@ -89,7 +89,7 @@ export function openLeaderboardModal({ activeGame = 'ornament_drop' } = {}) {
             <span>🎄 Total Workshop Runs: <strong>${formatScore(data.totals?.total_runs || 0)}</strong></span>
             <span>🧝 Registered Elves: <strong>${formatScore(data.totals?.total_players || 0)}</strong></span>
           </div>
-          <div class="lb-section-title">Top 10 Combined Best Scores (All 3 Stations)</div>
+          <div class="lb-section-title">Top 10 Combined Best Scores (All 6 Stations)</div>
           ${rows}
         `;
         return;

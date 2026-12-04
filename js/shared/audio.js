@@ -304,6 +304,80 @@ class ChristmasAudioManager {
           this._tone({ freq: f, dur: 0.18, type: 'triangle', vol: 0.12, delay: i * 0.06 });
         });
         break;
+      case 'paperSnip':
+        this._tone({ freq: 920, freqEnd: 1380, dur: 0.08, type: 'triangle', vol: 0.09 });
+        break;
+      case 'paperFold':
+        this._tone({ freq: 340, freqEnd: 510, dur: 0.09, type: 'sine', vol: 0.09 });
+        break;
+      case 'tapeSnap':
+        this._tone({ freq: 720, freqEnd: 960, dur: 0.06, type: 'square', vol: 0.05 });
+        this._tone({ freq: 1080, dur: 0.07, type: 'sine', vol: 0.08, delay: 0.04 });
+        break;
+      case 'ribbonTie':
+        [587, 740, 880, 1175].forEach((f, i) => {
+          this._tone({ freq: f, dur: 0.14, type: 'sine', vol: 0.11, delay: i * 0.045 });
+        });
+        break;
+      case 'frostSquirt':
+        this._tone({ freq: 420, freqEnd: 640, dur: 0.09, type: 'sine', vol: 0.09 });
+        break;
+      case 'sprinklePop':
+        this._tone({ freq: 880, dur: 0.045, type: 'triangle', vol: 0.08 });
+        this._tone({ freq: 1120, dur: 0.05, type: 'triangle', vol: 0.07, delay: 0.03 });
+        break;
+      case 'orderServe':
+        [659, 784, 988, 1318].forEach((f, i) => {
+          this._tone({ freq: f, dur: 0.13, type: 'triangle', vol: 0.11, delay: i * 0.045 });
+        });
+        break;
+      case 'blockMove':
+        this._tone({ freq: 320, dur: 0.035, type: 'triangle', vol: 0.05 });
+        break;
+      case 'blockRotate':
+        this._tone({ freq: 480, freqEnd: 620, dur: 0.055, type: 'sine', vol: 0.07 });
+        break;
+      case 'blockLock':
+        this._tone({ freq: 210, freqEnd: 150, dur: 0.07, type: 'triangle', vol: 0.08 });
+        break;
+      case 'lineClear':
+        [523, 659, 784, 1046].slice(0, Math.max(2, Math.min(4, opts.lines || 2))).forEach((f, i) => {
+          this._tone({ freq: f, dur: 0.14, type: 'triangle', vol: 0.11, delay: i * 0.045 });
+        });
+        break;
+      case 'specialClear':
+        [587, 784, 988, 1175, 1568].forEach((f, i) => {
+          this._tone({ freq: f, dur: 0.16, type: 'sine', vol: 0.12, delay: i * 0.05 });
+        });
+        break;
+      case 'lassoThrow':
+        this._tone({ freq: 380, freqEnd: 760, dur: 0.11, type: 'triangle', vol: 0.09 });
+        break;
+      case 'lassoCatch':
+        this._tone({ freq: 587, dur: 0.07, type: 'triangle', vol: 0.11 });
+        this._tone({ freq: 880, dur: 0.1, type: 'sine', vol: 0.11, delay: 0.045 });
+        break;
+      case 'reindeerCapture': {
+        const pitch = Math.min(8, opts.combo || 0) * 45;
+        this._tone({ freq: 659 + pitch, dur: 0.09, type: 'triangle', vol: 0.11 });
+        this._tone({ freq: 988 + pitch, dur: 0.14, type: 'sine', vol: 0.12, delay: 0.05 });
+        break;
+      }
+      case 'whistleDash':
+        this._tone({ freq: 920, freqEnd: 1380, dur: 0.12, type: 'sine', vol: 0.09 });
+        this._tone({ freq: 1180, freqEnd: 1560, dur: 0.09, type: 'sine', vol: 0.08, delay: 0.06 });
+        break;
+      case 'stampede':
+        this._tone({ freq: 155, freqEnd: 95, dur: 0.11, type: 'triangle', vol: 0.1 });
+        this._tone({ freq: 135, freqEnd: 85, dur: 0.12, type: 'triangle', vol: 0.09, delay: 0.07 });
+        break;
+      case 'fenceBreak':
+        this._tone({ freq: 320, freqEnd: 120, dur: 0.14, type: 'sawtooth', vol: 0.1 });
+        break;
+      case 'treatDrop':
+        this._tone({ freq: 523, dur: 0.08, type: 'sine', vol: 0.09 });
+        this._tone({ freq: 784, dur: 0.11, type: 'sine', vol: 0.1, delay: 0.05 });
+        break;
       case 'highScore':
         [523, 659, 784, 1046, 784, 1046, 1318].forEach((f, i) => {
           this._tone({ freq: f, dur: 0.18, type: 'triangle', vol: 0.13, delay: i * 0.075 });

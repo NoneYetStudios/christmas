@@ -46,6 +46,32 @@
   font-size: 0.92rem;
 }
 
+.hero-elf-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.elf-rank-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.77rem;
+  font-weight: 800;
+  background: rgba(247, 201, 72, 0.14);
+  border: 1px solid rgba(247, 201, 72, 0.42);
+  color: var(--gold-soft);
+}
+
+.elf-rank-pill.is-spec {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(125, 211, 252, 0.38);
+  color: var(--ice);
+}
+
 .hero-tier-box {
   flex: 1 1 280px;
   max-width: 420px;
@@ -116,9 +142,9 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 6.2;
-  min-height: 205px;
-  max-height: 390px;
+  aspect-ratio: 1200 / 620;
+  min-height: 235px;
+  max-height: 530px;
   cursor: pointer;
 }
 
@@ -140,9 +166,12 @@
   transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
 
-.ws-hotspot.hs-fireplace { left: 3.5%; top: 4%; width: 21%; height: 77%; }
-.ws-hotspot.hs-tree { left: 37%; top: 4%; width: 26%; height: 83%; }
-.ws-hotspot.hs-workbench { left: 74%; top: 21%; width: 23.5%; height: 59%; }
+.ws-hotspot.hs-stable { left: 2.5%; top: 6%; width: 29%; height: 41%; }
+.ws-hotspot.hs-bakery { left: 35.5%; top: 6%; width: 29%; height: 41%; }
+.ws-hotspot.hs-stacking { left: 68.5%; top: 6%; width: 29%; height: 41%; }
+.ws-hotspot.hs-fireplace { left: 2.5%; top: 51%; width: 29%; height: 44%; }
+.ws-hotspot.hs-tree { left: 35.5%; top: 51%; width: 29%; height: 44%; }
+.ws-hotspot.hs-workbench { left: 68.5%; top: 51%; width: 29%; height: 44%; }
 
 .ws-hotspot:focus-visible {
   outline: none;
@@ -161,7 +190,7 @@
 .ws-hover-card {
   position: absolute;
   left: 50%;
-  top: clamp(42px, 15%, 64px);
+  top: clamp(28px, 14%, 56px);
   transform: translateX(-50%) translateY(-4px);
   min-width: 190px;
   padding: 9px 13px;
@@ -180,12 +209,21 @@
   z-index: 15;
 }
 
-.ws-hotspot.hs-fireplace .ws-hover-card {
-  left: 10%;
+.ws-hotspot.hs-stable .ws-hover-card,
+.ws-hotspot.hs-bakery .ws-hover-card,
+.ws-hotspot.hs-stacking .ws-hover-card {
+  top: auto;
+  bottom: 8px;
+}
+
+.ws-hotspot.hs-fireplace .ws-hover-card,
+.ws-hotspot.hs-stable .ws-hover-card {
+  left: 8%;
   transform: translateY(6px);
 }
 
-.ws-hotspot.hs-workbench .ws-hover-card {
+.ws-hotspot.hs-workbench .ws-hover-card,
+.ws-hotspot.hs-stacking .ws-hover-card {
   left: auto;
   right: 8%;
   transform: translateY(6px);
@@ -226,8 +264,12 @@
   }
   .ws-hotspot.hs-fireplace:hover .ws-hover-card,
   .ws-hotspot.hs-fireplace:focus-visible .ws-hover-card,
+  .ws-hotspot.hs-stable:hover .ws-hover-card,
+  .ws-hotspot.hs-stable:focus-visible .ws-hover-card,
   .ws-hotspot.hs-workbench:hover .ws-hover-card,
-  .ws-hotspot.hs-workbench:focus-visible .ws-hover-card {
+  .ws-hotspot.hs-workbench:focus-visible .ws-hover-card,
+  .ws-hotspot.hs-stacking:hover .ws-hover-card,
+  .ws-hotspot.hs-stacking:focus-visible .ws-hover-card {
     transform: translateY(0);
   }
 }
@@ -293,7 +335,8 @@
     grid-template-columns: 1fr;
   }
   #workshopScene {
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 1200 / 620;
+    min-height: 220px;
   }
 }
 
@@ -382,6 +425,22 @@
   font-size: 0.9rem;
   color: var(--muted);
   flex: 0 0 auto;
+}
+
+.station-art {
+  width: 100%;
+  height: 76px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(247, 201, 72, 0.22);
+  background: rgba(7, 17, 22, 0.72);
+  flex: 0 0 auto;
+}
+
+.station-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .station-personal {
@@ -507,4 +566,36 @@
   font-size: 0.8rem;
   color: var(--dim);
   padding-top: 4px;
+}
+
+/* ---------- Station Visual Unlocks in Modal ---------- */
+.ws-station-upgrades-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.ws-station-upgrade-card {
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(247, 201, 72, 0.2);
+}
+
+.ws-station-upgrade-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--gold-soft);
+  margin-bottom: 6px;
+}
+
+.ws-station-upgrade-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
 }
